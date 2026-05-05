@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sublime Centre | Ahmad Raza – Digital Skills Trainer & Service Provider</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES – BRAND PALETTE
+    ============================================================ */
+    :root {
+      --navy:       #0d1b2e;
+      --navy-mid:   #112240;
+      --navy-light: #172d4d;
+      --blue:       #1e6ef7;
+      --blue-glow:  #3b8bff;
+      --gold:       #e8c45a;
+      --gold-light: #f5d97a;
+      --white:      #f0f4ff;
+      --muted:      #8899aa;
+      --glass-bg:   rgba(255,255,255,0.04);
+      --glass-border: rgba(255,255,255,0.08);
+      --radius:     16px;
+      --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+    section { padding: 100px 0; }
+
+    /* ============================================================
+       UTILITIES
+    ============================================================ */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(232,196,90,0.1);
+      border: 1px solid rgba(232,196,90,0.25);
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-title span { color: var(--blue-glow); }
+    .section-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 560px;
+    }
+    .text-center { text-align: center; }
+    .text-center .section-sub { margin: 0 auto; }
+
+    /* Glass card */
+    .glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: var(--radius);
+    }
+
+    /* Primary button */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--blue-glow));
+      color: #fff;
+      box-shadow: 0 8px 30px rgba(30,110,247,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(30,110,247,0.5); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy);
+      font-weight: 700;
+      box-shadow: 0 8px 30px rgba(232,196,90,0.3);
+    }
+    .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(232,196,90,0.5); }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25d366, #1ebe57);
+      color: #fff;
+      box-shadow: 0 8px 30px rgba(37,211,102,0.35);
+    }
+    .btn-whatsapp:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(37,211,102,0.5); }
+
+    /* Animated reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Gradient mesh background helper */
+    .mesh {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      transition: var(--transition);
+      padding: 20px 0;
+    }
+    #navbar.scrolled {
+      background: rgba(13,27,46,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 14px 0;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    /* LOGO */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-img-wrap {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--glass-border);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-img-wrap img { width: 100%; height: 100%; object-fit: contain; }
+    .logo-text { font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
+    .logo-text span { color: var(--gold); }
+
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width var(--transition);
+      border-radius: 2px;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; right: 0;
+      width: 280px; height: 100vh;
+      background: rgba(13,27,46,0.97);
+      backdrop-filter: blur(30px);
+      border-left: 1px solid var(--glass-border);
+      padding: 90px 32px 32px;
+      z-index: 999;
+      flex-direction: column;
+      gap: 24px;
+      transform: translateX(100%);
+      transition: transform var(--transition);
+    }
+    .mobile-menu.open { transform: translateX(0); display: flex; }
+    .mobile-menu a {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color var(--transition);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+    /* Animated mesh gradients */
+    .hero-mesh-1 {
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(30,110,247,0.2) 0%, transparent 70%);
+      top: -100px; right: -200px;
+    }
+    .hero-mesh-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(232,196,90,0.12) 0%, transparent 70%);
+      bottom: -100px; left: -100px;
+    }
+    /* Floating dots grid */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: 0;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(30,110,247,0.12);
+      border: 1px solid rgba(30,110,247,0.3);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--blue-glow);
+      margin-bottom: 24px;
+    }
+    .hero-badge i { animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    .hero-name {
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .hero-name .highlight {
+      background: linear-gradient(135deg, var(--blue-glow), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .hero-tagline {
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 36px;
+    }
+    .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+    }
+    .stat-item {}
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-num span { color: var(--gold); }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    /* Hero visual card */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    .hero-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 40px;
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(30,110,247,0.15), rgba(232,196,90,0.08));
+      z-index: 0;
+    }
+    .hero-avatar {
+      position: relative; z-index: 1;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.8rem;
+      margin: 0 auto 20px;
+      box-shadow: 0 0 40px rgba(30,110,247,0.4);
+    }
+    .hero-card-name { position: relative; z-index: 1; font-size: 1.4rem; font-weight: 800; text-align: center; margin-bottom: 6px; }
+    .hero-card-role { position: relative; z-index: 1; color: var(--gold); font-size: 0.85rem; text-align: center; font-weight: 500; margin-bottom: 24px; }
+    .hero-skills { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .skill-tag {
+      background: rgba(30,110,247,0.15);
+      border: 1px solid rgba(30,110,247,0.3);
+      color: var(--blue-glow);
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    /* Floating badges on hero card */
+    .float-badge {
+      position: absolute;
+      background: var(--navy-light);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      z-index: 2;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      animation: float2 5s ease-in-out infinite;
+    }
+    @keyframes float2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .float-badge i { color: var(--gold); font-size: 1rem; }
+    .float-badge-1 { top: 10px; left: -20px; animation-delay: 0s; }
+    .float-badge-2 { bottom: 20px; right: -20px; animation-delay: 1.5s; }
+
+    /* ============================================================
+       ABOUT SECTION
+    ============================================================ */
+    #about { background: var(--navy-mid); position: relative; overflow: hidden; }
+    .about-mesh {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(30,110,247,0.1) 0%, transparent 70%);
+      top: -100px; right: -200px;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-box {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--navy-light), var(--navy));
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-img-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(13,27,46,0.8));
+    }
+    .about-img-label {
+      position: absolute;
+      bottom: 24px; left: 24px;
+      z-index: 1;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 12px 20px;
+    }
+    .about-img-label h4 { font-size: 1rem; font-weight: 700; margin-bottom: 2px; }
+    .about-img-label p { font-size: 0.78rem; color: var(--gold); }
+    .about-accent {
+      position: absolute;
+      top: -20px; right: -20px;
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--gold));
+      opacity: 0.3;
+      filter: blur(30px);
+    }
+    .about-text .section-sub { margin-bottom: 28px; }
+    .about-points { margin-bottom: 32px; }
+    .about-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .point-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      border-radius: 10px;
+      background: rgba(30,110,247,0.12);
+      border: 1px solid rgba(30,110,247,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--blue-glow);
+      font-size: 1rem;
+    }
+    .point-text h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 2px; }
+    .point-text p { font-size: 0.82rem; color: var(--muted); }
+
+    /* ============================================================
+       COURSES SECTION
+    ============================================================ */
+    #courses { position: relative; overflow: hidden; }
+    .courses-mesh {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(232,196,90,0.08) 0%, transparent 70%);
+      top: -100px; left: -200px;
+    }
+    .courses-header { text-align: center; margin-bottom: 60px; }
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 28px;
+    }
+    .course-card {
+      padding: 32px;
+      border-radius: var(--radius);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .course-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(30,110,247,0.08), transparent);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .course-card:hover { transform: translateY(-8px); border-color: rgba(30,110,247,0.3); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .course-card:hover::before { opacity: 1; }
+    .course-icon {
+      width: 60px; height: 60px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+    .course-duration {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      background: rgba(232,196,90,0.1);
+      border: 1px solid rgba(232,196,90,0.2);
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+    .course-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+    .course-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; line-height: 1.6; }
+    .course-topics {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px;
+    }
+    .topic-chip {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--glass-border);
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: var(--muted);
+    }
+    .course-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .course-price { font-size: 1.1rem; font-weight: 800; color: var(--gold); }
+    .enroll-btn {
+      background: rgba(30,110,247,0.15);
+      border: 1px solid rgba(30,110,247,0.3);
+      color: var(--blue-glow);
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .enroll-btn:hover { background: var(--blue); color: #fff; }
+
+    /* ============================================================
+       SERVICES SECTION
+    ============================================================ */
+    #services { background: var(--navy-mid); position: relative; overflow: hidden; }
+    .services-mesh {
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(30,110,247,0.12) 0%, transparent 70%);
+      top: -200px; right: -200px;
+    }
+    .services-header { text-align: center; margin-bottom: 60px; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      padding: 36px 28px;
+      border-radius: var(--radius);
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card:hover { transform: translateY(-10px); box-shadow: 0 24px 60px rgba(0,0,0,0.4); border-color: rgba(232,196,90,0.2); }
+    .service-icon-wrap {
+      width: 76px; height: 76px;
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 20px;
+      position: relative;
+    }
+    .service-icon-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: inherit;
+      filter: blur(16px);
+      opacity: 0.4;
+      z-index: -1;
+    }
+    .service-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .service-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--blue-glow);
+      transition: gap var(--transition);
+    }
+    .service-link:hover { gap: 10px; }
+
+    /* ============================================================
+       PORTFOLIO SECTION
+    ============================================================ */
+    #portfolio { position: relative; overflow: hidden; }
+    .portfolio-header { text-align: center; margin-bottom: 60px; }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 28px;
+    }
+    .portfolio-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+      position: relative;
+    }
+    .portfolio-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+    .portfolio-img {
+      width: 100%;
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+    .portfolio-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+    }
+    .portfolio-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(13,27,46,0.9));
+    }
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(30,110,247,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .portfolio-card:hover .portfolio-overlay { opacity: 1; }
+    .overlay-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.3);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .overlay-btn:hover { background: rgba(255,255,255,0.3); }
+    .portfolio-body { padding: 24px; }
+    .portfolio-cat {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .portfolio-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .portfolio-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+    /* ============================================================
+       FOUNDER SECTION
+    ============================================================ */
+    #founder {
+      background: var(--navy-mid);
+      position: relative;
+      overflow: hidden;
+    }
+    .founder-mesh {
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(232,196,90,0.07) 0%, transparent 70%);
+      bottom: -300px; left: -300px;
+    }
+    .founder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .founder-photo-wrap { position: relative; }
+    .founder-photo {
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 3/4;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--navy-light), var(--navy));
+      border: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      position: relative;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+    .founder-photo::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(13,27,46,0.9));
+    }
+    .founder-photo-name {
+      position: absolute;
+      bottom: 28px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      text-align: center;
+      z-index: 1;
+    }
+    .founder-photo-name span { display: block; font-size: 0.8rem; color: var(--gold); font-weight: 500; margin-top: 4px; }
+    /* Decoration elements */
+    .founder-dec-1 {
+      position: absolute;
+      top: -20px; right: -20px;
+      width: 100px; height: 100px;
+      border: 2px solid rgba(232,196,90,0.2);
+      border-radius: 24px;
+      z-index: 0;
+    }
+    .founder-dec-2 {
+      position: absolute;
+      bottom: -20px; left: -20px;
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: var(--blue);
+      opacity: 0.2;
+      filter: blur(20px);
+    }
+    .founder-badge-wrap {
+      position: absolute;
+      top: 30px; right: -24px;
+    }
+    .founder-badge {
+      background: linear-gradient(135deg, var(--blue), var(--blue-glow));
+      border-radius: 14px;
+      padding: 14px 18px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(30,110,247,0.4);
+    }
+    .founder-badge strong { display: block; font-size: 1.6rem; font-weight: 900; }
+    .founder-badge span { font-size: 0.72rem; color: rgba(255,255,255,0.7); }
+
+    .founder-text {}
+    .founder-text .section-label { margin-bottom: 12px; }
+    .founder-name { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; margin-bottom: 6px; }
+    .founder-name span { color: var(--blue-glow); }
+    .founder-role { color: var(--gold); font-size: 1rem; font-weight: 600; margin-bottom: 20px; }
+    .founder-bio { color: var(--muted); font-size: 0.9rem; line-height: 1.8; margin-bottom: 32px; }
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .expertise-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      font-size: 0.83rem;
+      font-weight: 500;
+    }
+    .expertise-item i { color: var(--gold); width: 16px; }
+    .founder-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* ============================================================
+       WHY CHOOSE US
+    ============================================================ */
+    #why { position: relative; overflow: hidden; }
+    .why-header { text-align: center; margin-bottom: 60px; }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .why-card {
+      padding: 36px 28px;
+      border-radius: var(--radius);
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+    }
+    .why-card:hover { transform: translateY(-8px); border-color: rgba(30,110,247,0.3); }
+    .why-num {
+      font-size: 4rem;
+      font-weight: 900;
+      font-family: 'Space Mono', monospace;
+      color: rgba(30,110,247,0.15);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .why-icon {
+      width: 60px; height: 60px;
+      border-radius: 16px;
+      background: rgba(30,110,247,0.1);
+      border: 1px solid rgba(30,110,247,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      color: var(--blue-glow);
+      margin: 0 auto 16px;
+    }
+    .why-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+    .why-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.7; }
+
+    /* ============================================================
+       CONTACT SECTION
+    ============================================================ */
+    #contact { background: var(--navy-mid); position: relative; overflow: hidden; }
+    .contact-mesh {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(30,110,247,0.1) 0%, transparent 70%);
+      bottom: -200px; right: -200px;
+    }
+    .contact-header { text-align: center; margin-bottom: 60px; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .contact-info {}
+    .contact-info-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 24px; }
+    .contact-cards { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      border-radius: 14px;
+    }
+    .contact-card-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .contact-card-text h4 { font-size: 0.85rem; color: var(--muted); margin-bottom: 2px; }
+    .contact-card-text a, .contact-card-text p { font-size: 0.95rem; font-weight: 600; color: var(--white); }
+    .contact-card-text a:hover { color: var(--gold); }
+
+    /* Contact form */
+    .contact-form-wrap { padding: 40px; border-radius: 24px; }
+    .form-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 24px; }
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color var(--transition);
+      outline: none;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--blue); background: rgba(30,110,247,0.05); }
+    .form-textarea { height: 130px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* ============================================================
+       ADMIN PANEL (UI ONLY)
+    ============================================================ */
+    #admin {
+      position: relative;
+      overflow: hidden;
+    }
+    .admin-header { text-align: center; margin-bottom: 60px; }
+    .admin-ui {
+      background: var(--navy-mid);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+    }
+    .admin-topbar {
+      background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .admin-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .admin-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: 500px;
+    }
+    .admin-sidebar {
+      background: rgba(0,0,0,0.15);
+      border-right: 1px solid var(--glass-border);
+      padding: 24px 0;
+    }
+    .admin-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: var(--transition);
+      border-left: 3px solid transparent;
+    }
+    .admin-nav-item:hover, .admin-nav-item.active {
+      color: var(--white);
+      background: rgba(30,110,247,0.08);
+      border-left-color: var(--blue);
+    }
+    .admin-nav-item.active { color: var(--blue-glow); }
+    .admin-main { padding: 28px; }
+    .admin-stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .admin-stat {
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+    }
+    .admin-stat-num { font-size: 1.6rem; font-weight: 800; margin-bottom: 4px; }
+    .admin-stat-label { font-size: 0.75rem; color: var(--muted); }
+    .admin-table-wrap {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .admin-table-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--glass-border);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .admin-table-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--glass-border);
+      font-size: 0.82rem;
+      align-items: center;
+    }
+    .admin-table-row:last-child { border-bottom: none; }
+    .admin-table-row:hover { background: rgba(255,255,255,0.02); }
+    .status-badge {
+      display: inline-flex;
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .status-active { background: rgba(37,211,102,0.15); color: #25d366; border: 1px solid rgba(37,211,102,0.25); }
+    .status-pending { background: rgba(232,196,90,0.15); color: var(--gold); border: 1px solid rgba(232,196,90,0.25); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid var(--glass-border);
+      padding: 60px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand {}
+    .footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .footer-logo-img {
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--glass-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .footer-logo-text { font-weight: 800; font-size: 1rem; }
+    .footer-logo-text span { color: var(--gold); }
+    .footer-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+    .footer-founder { font-size: 0.82rem; color: var(--muted); }
+    .footer-founder strong { color: var(--gold); }
+    .footer-socials { display: flex; gap: 12px; margin-top: 20px; }
+    .social-btn {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+      transition: var(--transition);
+    }
+    .social-btn:hover { background: var(--blue); border-color: var(--blue); color: #fff; transform: translateY(-3px); }
+    .footer-col-title { font-size: 0.85rem; font-weight: 700; margin-bottom: 20px; color: var(--white); }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 0.82rem; color: var(--muted); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid var(--glass-border);
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-copy { font-size: 0.8rem; color: var(--muted); }
+    .footer-copy span { color: var(--gold); }
+
+    /* WhatsApp float button */
+    .wa-float {
+      position: fixed;
+      bottom: 32px; right: 32px;
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #25d366, #1ebe57);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      color: #fff;
+      box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+      z-index: 998;
+      transition: var(--transition);
+      animation: wa-pulse 3s ease-in-out infinite;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 14px 40px rgba(37,211,102,0.7); }
+    @keyframes wa-pulse {
+      0%,100%{box-shadow:0 8px 30px rgba(37,211,102,0.5)}
+      50%{box-shadow:0 8px 50px rgba(37,211,102,0.8)}
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .admin-stats-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 70px 0; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .hero-stats { gap: 24px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img-box { aspect-ratio: 16/9; font-size: 3rem; }
+      .founder-grid { grid-template-columns: 1fr; }
+      .founder-badge-wrap { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .admin-layout { grid-template-columns: 1fr; }
+      .admin-sidebar { display: none; }
+      .admin-stats-row { grid-template-columns: 1fr 1fr; }
+      .admin-table-row { grid-template-columns: 1fr 1fr; }
+      .admin-table-row > *:nth-child(3),
+      .admin-table-row > *:nth-child(4) { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .expertise-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero-ctas { flex-direction: column; }
+      .hero-ctas .btn { justify-content: center; }
+      .admin-stats-row { grid-template-columns: 1fr; }
+      .wa-float { bottom: 20px; right: 20px; width: 52px; height: 52px; font-size: 1.5rem; }
+    }
+
+    /* ============================================================
+       SCROLL PROGRESS BAR
+    ============================================================ */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--gold));
+      z-index: 9999;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    /* ============================================================
+       TYPING ANIMATION
+    ============================================================ */
+    .typed-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1em;
+      background: var(--gold);
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 0.8s step-end infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* ============================================================
+       PARTICLE CANVAS
+    ============================================================ */
+    #particle-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS BAR -->
+<div id="progress-bar"></div>
+
+<!-- WHATSAPP FLOAT BUTTON -->
+<a href="https://wa.me/923274337810" target="_blank" class="wa-float" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <!-- Logo -->
+    <a href="#hero" class="nav-logo">
+      <div class="logo-img-wrap">
+        <!-- LOGO PLACEHOLDER: Replace the emoji below with your actual logo image -->
+        <!-- <img src="your-logo.png" alt="Sublime Centre Logo" /> -->
+        <img src="/mnt/user-data/uploads/1000468899.webp" alt="Sublime Centre" onerror="this.style.display='none';this.parentElement.innerHTML='🌐';" />
+      </div>
+      <div class="logo-text">Sublime <span>Centre</span></div>
+    </a>
+    <!-- Desktop Links -->
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#founder">Founder</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="https://wa.me/923274337810" target="_blank" class="btn btn-gold" style="font-size:0.82rem;padding:10px 22px;">
+      <i class="fab fa-whatsapp"></i> WhatsApp
+    </a>
+    <!-- Hamburger -->
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#courses" class="mobile-link">Courses</a>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#portfolio" class="mobile-link">Portfolio</a>
+  <a href="#founder" class="mobile-link">Founder</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+  <a href="https://wa.me/923274337810" target="_blank" class="btn btn-whatsapp" style="margin-top:12px;justify-content:center;">
+    <i class="fab fa-whatsapp"></i> WhatsApp Us
+  </a>
+</div>
+
+<!-- ============================================================
+     HERO SECTION
+============================================================ -->
+<section id="hero">
+  <canvas id="particle-canvas"></canvas>
+  <div class="hero-grid"></div>
+  <div class="mesh hero-mesh-1"></div>
+  <div class="mesh hero-mesh-2"></div>
+  <div class="container">
+    <div class="hero-content">
+      <!-- Left: Text -->
+      <div class="hero-left reveal">
+        <div class="hero-badge">
+          <i class="fas fa-circle" style="font-size:0.5rem;"></i>
+          Available for Training & Projects
+        </div>
+        <h1 class="hero-name">
+          Hi, I'm<br/><span class="highlight">Ahmad Raza</span>
+        </h1>
+        <p class="hero-sub">Founder of Sublime Centre</p>
+        <p class="hero-tagline">Digital Skills Trainer &amp; Service Provider</p>
+        <div class="hero-ctas">
+          <a href="#courses" class="btn btn-primary">
+            <i class="fas fa-graduation-cap"></i> Start Learning
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            <i class="fas fa-briefcase"></i> Hire Me
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">500<span>+</span></div>
+            <div class="stat-label">Students Trained</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">5<span>+</span></div>
+            <div class="stat-label">Courses Available</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">3<span>+</span></div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+        </div>
+      </div>
+      <!-- Right: Card -->
+      <div class="hero-visual reveal" style="transition-delay:0.2s">
+        <!-- Float badges -->
+        <div class="float-badge float-badge-1">
+          <i class="fas fa-star"></i> Top Rated Trainer
+        </div>
+        <div class="float-badge float-badge-2">
+          <i class="fas fa-shield-alt"></i> Certified Expert
+        </div>
+        <div class="hero-card glass">
+          <div class="hero-avatar">👨‍💻</div>
+          <div class="hero-card-name">Ahmad Raza</div>
+          <div class="hero-card-role">Founder & Lead Trainer · Sublime Centre</div>
+          <div class="hero-skills">
+            <span class="skill-tag">AI & Prompting</span>
+            <span class="skill-tag">Web Dev</span>
+            <span class="skill-tag">Freelancing</span>
+            <span class="skill-tag">Digital Marketing</span>
+            <span class="skill-tag">Pentesting</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT SECTION
+============================================================ -->
+<section id="about">
+  <div class="mesh about-mesh"></div>
+  <div class="container">
+    <div class="about-grid">
+      <!-- Left: Image -->
+      <div class="about-img-wrap reveal">
+        <div class="about-accent"></div>
+        <div class="about-img-box glass">
+          🏫
+          <div class="about-img-label">
+            <h4>Sublime Centre</h4>
+            <p>Pakistan's Premier IT Institute</p>
+          </div>
+        </div>
+      </div>
+      <!-- Right: Text -->
+      <div class="about-text reveal" style="transition-delay:0.15s">
+        <div class="section-label">About Us</div>
+        <h2 class="section-title">Empowering Pakistan Through <span>Digital Skills</span></h2>
+        <p class="section-sub" style="margin-bottom:28px;">Sublime Centre is a modern IT institute dedicated to practical, real-world digital skills. Founded by Ahmad Raza, we bridge the gap between education and employment through industry-relevant training and hands-on projects.</p>
+        <div class="about-points">
+          <div class="about-point">
+            <div class="point-icon"><i class="fas fa-bullseye"></i></div>
+            <div class="point-text">
+              <h4>Our Mission</h4>
+              <p>To make digital skills accessible, practical, and career-ready for every student in Pakistan.</p>
+            </div>
+          </div>
+          <div class="about-point">
+            <div class="point-icon"><i class="fas fa-eye"></i></div>
+            <div class="point-text">
+              <h4>Our Vision</h4>
+              <p>To be Pakistan's most trusted digital education and freelancing solutions hub.</p>
+            </div>
+          </div>
+          <div class="about-point">
+            <div class="point-icon"><i class="fas fa-handshake"></i></div>
+            <div class="point-text">
+              <h4>Our Promise</h4>
+              <p>Every student who trains with us leaves with real, marketable, job-ready skills.</p>
+            </div>
+          </div>
+        </div>
+        <a href="#courses" class="btn btn-primary">
+          <i class="fas fa-arrow-right"></i> Explore Courses
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     COURSES SECTION
+============================================================ -->
+<section id="courses">
+  <div class="mesh courses-mesh"></div>
+  <div class="container">
+    <div class="courses-header reveal">
+      <div class="section-label">What We Teach</div>
+      <h2 class="section-title">Our <span>Premium Courses</span></h2>
+      <p class="section-sub" style="margin:0 auto;">Industry-focused courses designed to get you earning faster. Practical training, real tools, real results.</p>
+    </div>
+    <div class="courses-grid">
+      <!-- Course 1: AI Prompt Engineering -->
+      <div class="course-card glass reveal">
+        <div class="course-icon" style="background:rgba(30,110,247,0.15);color:var(--blue-glow);">🤖</div>
+        <div class="course-duration">15 Days Intensive</div>
+        <div class="course-title">AI Prompt Engineering</div>
+        <div class="course-desc">Master the art of communicating with AI. Learn to craft precise prompts for ChatGPT, Claude, Gemini, and Midjourney to automate tasks and boost productivity.</div>
+        <div class="course-topics">
+          <span class="topic-chip">ChatGPT</span>
+          <span class="topic-chip">Claude AI</span>
+          <span class="topic-chip">Midjourney</span>
+          <span class="topic-chip">Automation</span>
+        </div>
+        <div class="course-footer">
+          <div class="course-price">Contact for Price</div>
+          <button class="enroll-btn" onclick="location.href='https://wa.me/923274337810?text=Hi, I want to enroll in AI Prompt Engineering course'">Enroll Now</button>
+        </div>
+      </div>
+      <!-- Course 2: WordPress -->
+      <div class="course-card glass reveal" style="transition-delay:0.1s">
+        <div class="course-icon" style="background:rgba(232,196,90,0.12);color:var(--gold);">🌐</div>
+        <div class="course-duration">4–6 Weeks</div>
+        <div class="course-title">WordPress Web Development</div>
+        <div class="course-desc">Build stunning, professional websites without code. From blogs to e-commerce stores – learn the world's most popular CMS inside out.</div>
+        <div class="course-topics">
+          <span class="topic-chip">WordPress</span>
+          <span class="topic-chip">WooCommerce</span>
+          <span class="topic-chip">Elementor</span>
+          <span class="topic-chip">SEO</span>
+        </div>
+        <div class="course-footer">
+          <div class="course-price">Contact for Price</div>
+          <button class="enroll-btn" onclick="location.href='https://wa.me/923274337810?text=Hi, I want to enroll in WordPress Development course'">Enroll Now</button>
+        </div>
+      </div>
+      <!-- Course 3: Graphic Designing -->
+      <div class="course-card glass reveal" style="transition-delay:0.2s">
+        <div class="course-icon" style="background:rgba(255,100,100,0.12);color:#ff6464;">🎨</div>
+        <div class="course-duration">6 Weeks</div>
+        <div class="course-title">Graphic Designing</div>
+        <div class="course-desc">Create professional logos, branding materials, social media graphics, and marketing collateral using industry-standard tools.</div>
+        <div class="course-topics">
+          <span class="topic-chip">Photoshop</span>
+          <span class="topic-chip">Illustrator</span>
+          <span class="topic-chip">Canva Pro</span>
+          <span class="topic-chip">Branding</span>
+        </div>
+        <div class="course-footer">
+          <div class="course-price">Contact for Price</div>
+          <button class="enroll-btn" onclick="location.href='https://wa.me/923274337810?text=Hi, I want to enroll in Graphic Designing course'">Enroll Now</button>
+        </div>
+      </div>
+      <!-- Course 4: Social Media Marketing -->
+      <div class="course-card glass reveal" style="transition-delay:0.1s">
+        <div class="course-icon" style="background:rgba(100,200,100,0.12);color:#64c864;">📱</div>
+        <div class="course-duration">4 Weeks</div>
+        <div class="course-title">Social Media Marketing</div>
+        <div class="course-desc">Grow brands organically and through paid campaigns. Master Facebook Ads, Instagram, TikTok, and LinkedIn for maximum reach and sales.</div>
+        <div class="course-topics">
+          <span class="topic-chip">Meta Ads</span>
+          <span class="topic-chip">TikTok</span>
+          <span class="topic-chip">Analytics</span>
+          <span class="topic-chip">Content</span>
+        </div>
+        <div class="course-footer">
+          <div class="course-price">Contact for Price</div>
+          <button class="enroll-btn" onclick="location.href='https://wa.me/923274337810?text=Hi, I want to enroll in Social Media Marketing course'">Enroll Now</button>
+        </div>
+      </div>
+      <!-- Course 5: Office Management -->
+      <div class="course-card glass reveal" style="transition-delay:0.2s">
+        <div class="course-icon" style="background:rgba(180,100,255,0.12);color:#b464ff;">🗂️</div>
+        <div class="course-duration">3 Weeks</div>
+        <div class="course-title">Office Management</div>
+        <div class="course-desc">Master Microsoft Office Suite, data entry, record keeping, and professional communication. Essential skills for every office professional.</div>
+        <div class="course-topics">
+          <span class="topic-chip">MS Word</span>
+          <span class="topic-chip">Excel</span>
+          <span class="topic-chip">PowerPoint</span>
+          <span class="topic-chip">Email</span>
+        </div>
+        <div class="course-footer">
+          <div class="course-price">Contact for Price</div>
+          <button class="enroll-btn" onclick="location.href='https://wa.me/923274337810?text=Hi, I want to enroll in Office Management course'">Enroll Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES SECTION
+============================================================ -->
+<section id="services">
+  <div class="mesh services-mesh"></div>
+  <div class="container">
+    <div class="services-header reveal">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Professional <span>Digital Services</span></h2>
+      <p class="section-sub" style="margin:0 auto;">End-to-end digital solutions for businesses of all sizes. We deliver quality, on time, every time.</p>
+    </div>
+    <div class="services-grid">
+      <!-- Service 1 -->
+      <div class="service-card glass reveal">
+        <div class="service-icon-wrap" style="background:linear-gradient(135deg,rgba(30,110,247,0.2),rgba(30,110,247,0.05));">
+          <i class="fas fa-globe" style="color:var(--blue-glow);"></i>
+        </div>
+        <div class="service-title">Website Development</div>
+        <div class="service-desc">Custom websites, landing pages, e-commerce stores, and business portals built with modern technologies and pixel-perfect design.</div>
+        <a href="https://wa.me/923274337810?text=Hi, I need Website Development service" class="service-link" target="_blank">
+          Get Quote <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+      <!-- Service 2 -->
+      <div class="service-card glass reveal" style="transition-delay:0.1s">
+        <div class="service-icon-wrap" style="background:linear-gradient(135deg,rgba(232,196,90,0.2),rgba(232,196,90,0.05));">
+          <i class="fas fa-mobile-alt" style="color:var(--gold);"></i>
+        </div>
+        <div class="service-title">App Development</div>
+        <div class="service-desc">Native and cross-platform mobile apps for Android and iOS. From concept to launch, we build apps that users love.</div>
+        <a href="https://wa.me/923274337810?text=Hi, I need App Development service" class="service-link" target="_blank">
+          Get Quote <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+      <!-- Service 3 -->
+      <div class="service-card glass reveal" style="transition-delay:0.2s">
+        <div class="service-icon-wrap" style="background:linear-gradient(135deg,rgba(100,200,100,0.2),rgba(100,200,100,0.05));">
+          <i class="fas fa-hashtag" style="color:#64c864;"></i>
+        </div>
+        <div class="service-title">Social Media Marketing</div>
+        <div class="service-desc">Full-service social media management, content creation, paid advertising, and growth strategies that drive real engagement.</div>
+        <a href="https://wa.me/923274337810?text=Hi, I need Social Media Marketing service" class="service-link" target="_blank">
+          Get Quote <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+      <!-- Service 4 -->
+      <div class="service-card glass reveal" style="transition-delay:0.1s">
+        <div class="service-icon-wrap" style="background:linear-gradient(135deg,rgba(255,100,100,0.2),rgba(255,100,100,0.05));">
+          <i class="fas fa-paint-brush" style="color:#ff6464;"></i>
+        </div>
+        <div class="service-title">Graphic Designing</div>
+        <div class="service-desc">Professional branding, logos, marketing materials, UI design, and visual content that makes your brand unforgettable.</div>
+        <a href="https://wa.me/923274337810?text=Hi, I need Graphic Designing service" class="service-link" target="_blank">
+          Get Quote <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+      <!-- Service 5 -->
+      <div class="service-card glass reveal" style="transition-delay:0.2s">
+        <div class="service-icon-wrap" style="background:linear-gradient(135deg,rgba(180,100,255,0.2),rgba(180,100,255,0.05));">
+          <i class="fas fa-shield-alt" style="color:#b464ff;"></i>
+        </div>
+        <div class="service-title">Web Pentesting</div>
+        <div class="service-desc">Comprehensive security audits and penetration testing to protect your web applications from vulnerabilities and cyber threats.</div>
+        <a href="https://wa.me/923274337810?text=Hi, I need Web Pentesting service" class="service-link" target="_blank">
+          Get Quote <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PORTFOLIO SECTION
+============================================================ -->
+<section id="portfolio">
+  <div class="container">
+    <div class="portfolio-header reveal">
+      <div class="section-label">Our Work</div>
+      <h2 class="section-title">Featured <span>Projects</span></h2>
+      <p class="section-sub" style="margin:0 auto;">A selection of our best work. Each project is built with precision, creativity, and a focus on results.</p>
+    </div>
+    <div class="portfolio-grid">
+      <!-- Project 1 -->
+      <div class="portfolio-card glass reveal">
+        <div class="portfolio-img">
+          <div class="portfolio-placeholder" style="background:linear-gradient(135deg,#0d1b2e,#1e6ef7);">🛒</div>
+          <div class="portfolio-overlay">
+            <div class="overlay-btn"><i class="fas fa-eye"></i></div>
+            <div class="overlay-btn"><i class="fas fa-external-link-alt"></i></div>
+          </div>
+        </div>
+        <div class="portfolio-body">
+          <div class="portfolio-cat">E-Commerce · WordPress</div>
+          <div class="portfolio-title">ShopEase – Online Store</div>
+          <div class="portfolio-desc">A full-featured WooCommerce store with custom theme, payment integration, and inventory management for a local retail brand.</div>
+        </div>
+      </div>
+      <!-- Project 2 -->
+      <div class="portfolio-card glass reveal" style="transition-delay:0.1s">
+        <div class="portfolio-img">
+          <div class="portfolio-placeholder" style="background:linear-gradient(135deg,#112240,#e8c45a30);">📱</div>
+          <div class="portfolio-overlay">
+            <div class="overlay-btn"><i class="fas fa-eye"></i></div>
+            <div class="overlay-btn"><i class="fas fa-external-link-alt"></i></div>
+          </div>
+        </div>
+        <div class="portfolio-body">
+          <div class="portfolio-cat">Mobile App · Android</div>
+          <div class="portfolio-title">TaskFlow – Productivity App</div>
+          <div class="portfolio-desc">A cross-platform task management app with real-time sync, team collaboration features, and smart reminders.</div>
+        </div>
+      </div>
+      <!-- Project 3 -->
+      <div class="portfolio-card glass reveal" style="transition-delay:0.2s">
+        <div class="portfolio-img">
+          <div class="portfolio-placeholder" style="background:linear-gradient(135deg,#0d1b2e,#b464ff30);">🎨</div>
+          <div class="portfolio-overlay">
+            <div class="overlay-btn"><i class="fas fa-eye"></i></div>
+            <div class="overlay-btn"><i class="fas fa-external-link-alt"></i></div>
+          </div>
+        </div>
+        <div class="portfolio-body">
+          <div class="portfolio-cat">Branding · Graphic Design</div>
+          <div class="portfolio-title">NovaBrand – Identity Package</div>
+          <div class="portfolio-desc">Complete brand identity including logo, color system, typography, business cards, and social media kit for a startup.</div>
+        </div>
+      </div>
+      <!-- Project 4 -->
+      <div class="portfolio-card glass reveal" style="transition-delay:0.1s">
+        <div class="portfolio-img">
+          <div class="portfolio-placeholder" style="background:linear-gradient(135deg,#112240,#25d36630);">📊</div>
+          <div class="portfolio-overlay">
+            <div class="overlay-btn"><i class="fas fa-eye"></i></div>
+            <div class="overlay-btn"><i class="fas fa-external-link-alt"></i></div>
+          </div>
+        </div>
+        <div class="portfolio-body">
+          <div class="portfolio-cat">Digital Marketing · SMM</div>
+          <div class="portfolio-title">GrowthPak – Marketing Campaign</div>
+          <div class="portfolio-desc">A 3-month social media campaign that increased client's followers by 300% and drove 5x return on ad spend.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOUNDER SECTION
+============================================================ -->
+<section id="founder">
+  <div class="mesh founder-mesh"></div>
+  <div class="container">
+    <div class="founder-grid">
+      <!-- Left: Photo -->
+      <div class="founder-photo-wrap reveal">
+        <div class="founder-dec-1"></div>
+        <div class="founder-dec-2"></div>
+        <div class="founder-badge-wrap">
+          <div class="founder-badge">
+            <strong>3+</strong>
+            <span>Years Exp.</span>
+          </div>
+        </div>
+        <div class="founder-photo glass">
+          👨‍🏫
+          <div class="founder-photo-name">
+            Ahmad Raza
+            <span>Founder · Sublime Centre</span>
+          </div>
+        </div>
+        <!-- LOGO PLACEHOLDER NOTE: Replace emoji with <img> tag for actual photo -->
+      </div>
+      <!-- Right: Info -->
+      <div class="founder-text reveal" style="transition-delay:0.15s">
+        <div class="section-label">Meet the Founder</div>
+        <h2 class="founder-name"><span>Ahmad Raza</span></h2>
+        <div class="founder-role">Digital Skills Trainer · Freelancer · Entrepreneur</div>
+        <p class="founder-bio">
+          Ahmad Raza is a passionate digital educator and service provider with over 3 years of hands-on experience in IT training, freelancing, and digital solutions. As the Founder of Sublime Centre, his mission is to equip every Pakistani student with the skills needed to succeed in the global digital economy.
+          <br/><br/>
+          With a proven track record of training 500+ students and delivering premium digital services to clients across industries, Ahmad combines deep technical expertise with practical teaching methods that get real results.
+        </p>
+        <div class="expertise-grid">
+          <div class="expertise-item"><i class="fas fa-check-circle"></i> AI & Prompt Engineering</div>
+          <div class="expertise-item"><i class="fas fa-check-circle"></i> Web Development</div>
+          <div class="expertise-item"><i class="fas fa-check-circle"></i> Graphic Designing</div>
+          <div class="expertise-item"><i class="fas fa-check-circle"></i> Social Media Marketing</div>
+          <div class="expertise-item"><i class="fas fa-check-circle"></i> Freelancing Strategy</div>
+          <div class="expertise-item"><i class="fas fa-check-circle"></i> Cyber Security</div>
+        </div>
+        <div class="founder-ctas">
+          <a href="https://wa.me/923274337810" target="_blank" class="btn btn-whatsapp">
+            <i class="fab fa-whatsapp"></i> WhatsApp Ahmad
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            <i class="fas fa-envelope"></i> Send Message
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY CHOOSE US
+============================================================ -->
+<section id="why">
+  <div class="container">
+    <div class="why-header reveal">
+      <div class="section-label">Why Sublime Centre</div>
+      <h2 class="section-title">Why Students <span>Choose Us</span></h2>
+      <p class="section-sub" style="margin:0 auto;">We don't just teach – we prepare you for the real world with skills that matter, support that lasts.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card glass reveal">
+        <div class="why-num">01</div>
+        <div class="why-icon"><i class="fas fa-laptop-code"></i></div>
+        <div class="why-title">100% Practical Training</div>
+        <div class="why-desc">Every course is built around real-world projects. No boring theory – you build actual things from day one.</div>
+      </div>
+      <div class="why-card glass reveal" style="transition-delay:0.1s">
+        <div class="why-num">02</div>
+        <div class="why-icon"><i class="fas fa-trophy"></i></div>
+        <div class="why-title">Real Marketable Skills</div>
+        <div class="why-desc">Our curriculum mirrors what top freelance platforms and employers actually demand in 2024 and beyond.</div>
+      </div>
+      <div class="why-card glass reveal" style="transition-delay:0.2s">
+        <div class="why-num">03</div>
+        <div class="why-icon"><i class="fas fa-tags"></i></div>
+        <div class="why-title">Affordable Pricing</div>
+        <div class="why-desc">Premium education shouldn't cost a fortune. Our courses are priced to be accessible for every student in Pakistan.</div>
+      </div>
+      <div class="why-card glass reveal" style="transition-delay:0.3s">
+        <div class="why-num">04</div>
+        <div class="why-icon"><i class="fas fa-headset"></i></div>
+        <div class="why-title">Lifetime Support</div>
+        <div class="why-desc">Your learning doesn't stop when the course ends. Get lifetime access to our community and instructor support.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT SECTION
+============================================================ -->
+<section id="contact">
+  <div class="mesh contact-mesh"></div>
+  <div class="container">
+    <div class="contact-header reveal">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Let's <span>Connect</span></h2>
+      <p class="section-sub" style="margin:0 auto;">Have a question about courses or services? Reach out – Ahmad Raza personally responds to every inquiry.</p>
+    </div>
+    <div class="contact-grid">
+      <!-- Left: Info -->
+      <div class="contact-info reveal">
+        <div class="contact-info-title">Contact Information</div>
+        <div class="contact-cards">
+          <div class="contact-card glass">
+            <div class="contact-card-icon" style="background:rgba(37,211,102,0.12);color:#25d366;">
+              <i class="fab fa-whatsapp"></i>
+            </div>
+            <div class="contact-card-text">
+              <h4>WhatsApp</h4>
+              <a href="https://wa.me/923274337810" target="_blank">+92 327 433 7810</a>
+            </div>
+          </div>
+          <div class="contact-card glass">
+            <div class="contact-card-icon" style="background:rgba(30,110,247,0.12);color:var(--blue-glow);">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div class="contact-card-text">
+              <h4>Phone</h4>
+              <a href="tel:+923274337810">+92 327 433 7810</a>
+            </div>
+          </div>
+          <div class="contact-card glass">
+            <div class="contact-card-icon" style="background:rgba(232,196,90,0.12);color:var(--gold);">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="contact-card-text">
+              <h4>Email</h4>
+              <a href="mailto:info.sublimecentre@gmail.com">info.sublimecentre@gmail.com</a>
+            </div>
+          </div>
+        </div>
+        <!-- WhatsApp CTA -->
+        <a href="https://wa.me/923274337810?text=Hi Ahmad! I found your website and want to know more about your courses and services." target="_blank" class="btn btn-whatsapp" style="width:100%;justify-content:center;font-size:1rem;padding:16px;">
+          <i class="fab fa-whatsapp" style="font-size:1.3rem;"></i>
+          Chat with Ahmad on WhatsApp
+        </a>
+      </div>
+      <!-- Right: Form -->
+      <div class="contact-form-wrap glass reveal" style="transition-delay:0.15s">
+        <div class="form-title">Send a Message</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" placeholder="John Doe" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" class="form-input" placeholder="+92 300 0000000" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">I'm interested in…</label>
+          <select class="form-input" style="cursor:pointer;">
+            <option value="">Select an option</option>
+            <option>AI Prompt Engineering Course</option>
+            <option>WordPress Web Development</option>
+            <option>Graphic Designing Course</option>
+            <option>Social Media Marketing</option>
+            <option>Office Management</option>
+            <option>Website Development Service</option>
+            <option>App Development Service</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell us about your goals or project…"></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;font-size:1rem;" onclick="handleFormSubmit(this)">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ADMIN PANEL (UI ONLY – No Backend)
+============================================================ -->
+<section id="admin">
+  <div class="container">
+    <div class="admin-header reveal">
+      <div class="section-label">Admin Panel</div>
+      <h2 class="section-title">Dashboard <span>Preview</span></h2>
+      <p class="section-sub" style="margin:0 auto;">A preview of the admin panel structure. Backend integration available on request.</p>
+    </div>
+    <div class="admin-ui reveal" style="transition-delay:0.1s">
+      <!-- Top bar -->
+      <div class="admin-topbar">
+        <div class="admin-topbar-left">
+          <div class="admin-dot" style="background:#ff5f57;"></div>
+          <div class="admin-dot" style="background:#ffbd2e;"></div>
+          <div class="admin-dot" style="background:#28ca42;"></div>
+          <span style="font-size:0.8rem;color:var(--muted);margin-left:12px;">Sublime Centre – Admin Panel</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-size:0.78rem;color:var(--muted);">Ahmad Raza</span>
+          <div style="width:32px;height:32px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;">AR</div>
+        </div>
+      </div>
+      <!-- Layout -->
+      <div class="admin-layout">
+        <!-- Sidebar -->
+        <div class="admin-sidebar">
+          <div class="admin-nav-item active"><i class="fas fa-tachometer-alt" style="width:18px;"></i> Dashboard</div>
+          <div class="admin-nav-item"><i class="fas fa-users" style="width:18px;"></i> Students</div>
+          <div class="admin-nav-item"><i class="fas fa-graduation-cap" style="width:18px;"></i> Courses</div>
+          <div class="admin-nav-item"><i class="fas fa-briefcase" style="width:18px;"></i> Services</div>
+          <div class="admin-nav-item"><i class="fas fa-envelope" style="width:18px;"></i> Messages</div>
+          <div class="admin-nav-item"><i class="fas fa-chart-bar" style="width:18px;"></i> Analytics</div>
+          <div class="admin-nav-item" style="margin-top:auto;"><i class="fas fa-cog" style="width:18px;"></i> Settings</div>
+        </div>
+        <!-- Main content -->
+        <div class="admin-main">
+          <div class="admin-stats-row">
+            <div class="admin-stat">
+              <div class="admin-stat-num" style="color:var(--blue-glow);">524</div>
+              <div class="admin-stat-label">Total Students</div>
+            </div>
+            <div class="admin-stat">
+              <div class="admin-stat-num" style="color:var(--gold);">5</div>
+              <div class="admin-stat-label">Active Courses</div>
+            </div>
+            <div class="admin-stat">
+              <div class="admin-stat-num" style="color:#64c864;">18</div>
+              <div class="admin-stat-label">New Enquiries</div>
+            </div>
+            <div class="admin-stat">
+              <div class="admin-stat-num" style="color:#ff6464;">3</div>
+              <div class="admin-stat-label">Pending Orders</div>
+            </div>
+          </div>
+          <!-- Recent enrollments table -->
+          <div class="admin-table-wrap">
+            <div class="admin-table-head">Recent Enrollments</div>
+            <div class="admin-table-row" style="color:var(--muted);font-size:0.75rem;border-bottom:1px solid var(--glass-border);">
+              <div>Student Name</div><div>Course</div><div>Status</div><div>Date</div>
+            </div>
+            <div class="admin-table-row">
+              <div>Ali Hassan</div><div>AI Prompting</div><div><span class="status-badge status-active">Active</span></div><div>May 2025</div>
+            </div>
+            <div class="admin-table-row">
+              <div>Sara Khan</div><div>WordPress Dev</div><div><span class="status-badge status-active">Active</span></div><div>May 2025</div>
+            </div>
+            <div class="admin-table-row">
+              <div>Usman Tariq</div><div>Graphic Design</div><div><span class="status-badge status-pending">Pending</span></div><div>Apr 2025</div>
+            </div>
+            <div class="admin-table-row">
+              <div>Fatima Noor</div><div>SMM Course</div><div><span class="status-badge status-active">Active</span></div><div>Apr 2025</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <!-- Brand col -->
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-img">
+            <img src="/mnt/user-data/uploads/1000468899.webp" alt="Sublime Centre" style="width:100%;height:100%;object-fit:contain;" onerror="this.style.display='none';this.parentElement.textContent='🌐';" />
+          </div>
+          <div class="footer-logo-text">Sublime <span>Centre</span></div>
+        </div>
+        <p class="footer-desc">Pakistan's premier digital skills institute. Training students, delivering services, building futures.</p>
+        <p class="footer-founder">Founded by <strong>Ahmad Raza</strong> · Digital Skills Trainer & Entrepreneur</p>
+        <div class="footer-socials">
+          <a href="https://wa.me/923274337810" target="_blank" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:info.sublimecentre@gmail.com" class="social-btn"><i class="fas fa-envelope"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <!-- Courses col -->
+      <div>
+        <div class="footer-col-title">Courses</div>
+        <ul class="footer-links">
+          <li><a href="#courses">AI Prompt Engineering</a></li>
+          <li><a href="#courses">WordPress Development</a></li>
+          <li><a href="#courses">Graphic Designing</a></li>
+          <li><a href="#courses">Social Media Marketing</a></li>
+          <li><a href="#courses">Office Management</a></li>
+        </ul>
+      </div>
+      <!-- Services col -->
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#services">Website Development</a></li>
+          <li><a href="#services">App Development</a></li>
+          <li><a href="#services">Digital Marketing</a></li>
+          <li><a href="#services">Graphic Designing</a></li>
+          <li><a href="#services">Web Pentesting</a></li>
+        </ul>
+      </div>
+      <!-- Contact col -->
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:+923274337810"><i class="fas fa-phone" style="width:16px;margin-right:8px;color:var(--blue-glow);"></i>+92 327 433 7810</a></li>
+          <li><a href="mailto:info.sublimecentre@gmail.com"><i class="fas fa-envelope" style="width:16px;margin-right:8px;color:var(--gold);"></i>info.sublimecentre@gmail.com</a></li>
+          <li><a href="https://wa.me/923274337810" target="_blank"><i class="fab fa-whatsapp" style="width:16px;margin-right:8px;color:#25d366;"></i>WhatsApp Us</a></li>
+        </ul>
+        <a href="https://wa.me/923274337810" target="_blank" class="btn btn-whatsapp" style="margin-top:20px;font-size:0.82rem;padding:10px 20px;">
+          <i class="fab fa-whatsapp"></i> Chat Now
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 <span>Sublime Centre</span>. All rights reserved. Founded by <span>Ahmad Raza</span>.</p>
+      <p class="footer-copy" style="color:var(--muted);">Built with ❤️ for Pakistan's digital future</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  /* ── NAVBAR SCROLL ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+    // Progress bar
+    const total = document.documentElement.scrollHeight - innerHeight;
+    document.getElementById('progress-bar').style.width = (scrollY / total * 100) + '%';
+  });
+
+  /* ── HAMBURGER MENU ── */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  // Close mobile menu on link click
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  /* ── REVEAL ON SCROLL ── */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ── TYPING ANIMATION ── */
+  const roles = ['Digital Skills Trainer', 'Freelancing Expert', 'Web Developer', 'AI Enthusiast', 'Entrepreneur'];
+  let rIdx = 0, cIdx = 0, deleting = false;
+  const heroSub = document.querySelector('.hero-sub');
+  if (heroSub) {
+    heroSub.innerHTML = '<span id="typed-text"></span><span class="typed-cursor"></span>';
+    const typedEl = document.getElementById('typed-text');
+    function type() {
+      const current = roles[rIdx];
+      if (deleting) {
+        typedEl.textContent = current.slice(0, --cIdx);
+        if (cIdx === 0) { deleting = false; rIdx = (rIdx + 1) % roles.length; }
+        setTimeout(type, 60);
+      } else {
+        typedEl.textContent = current.slice(0, ++cIdx);
+        if (cIdx === current.length) { deleting = true; setTimeout(type, 2000); return; }
+        setTimeout(type, 100);
+      }
+    }
+    type();
+  }
+
+  /* ── PARTICLE CANVAS ── */
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = document.getElementById('hero').offsetHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.r = Math.random() * 2 + 0.5;
+      this.dx = (Math.random() - 0.5) * 0.4;
+      this.dy = (Math.random() - 0.5) * 0.4;
+      this.alpha = Math.random() * 0.4 + 0.1;
+    }
+    update() {
+      this.x += this.dx; this.y += this.dy;
+      if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59,139,255,${this.alpha})`;
+      ctx.fill();
+    }
+  }
+  for (let i = 0; i < 80; i++) particles.push(new Particle());
+  function animParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    // Draw connecting lines
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 100) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(30,110,247,${0.08 * (1 - dist/100)})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(animParticles);
+  }
+  animParticles();
+
+  /* ── FORM SUBMIT ── */
+  function handleFormSubmit(btn) {
+    const form = btn.closest('.contact-form-wrap');
+    const name = form.querySelector('input[type="text"]').value;
+    const email = form.querySelector('input[type="email"]').value;
+    const msg = form.querySelector('textarea').value;
+    if (!name || !email) {
+      alert('Please fill in at least your name and email.');
+      return;
+    }
+    btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+    btn.style.background = 'linear-gradient(135deg,#25d366,#1ebe57)';
+    btn.disabled = true;
+    // Redirect to WhatsApp with pre-filled message
+    const waMsg = encodeURIComponent(`Hi Ahmad! My name is ${name}. ${msg || 'I want to know more about your courses and services.'}`);
+    setTimeout(() => window.open(`https://wa.me/923274337810?text=${waMsg}`, '_blank'), 800);
+  }
+
+  /* ── SMOOTH ACTIVE NAV ── */
+  const sections = document.querySelectorAll('section[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a');
+  function setActiveNav() {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.getAttribute('id');
+    });
+    navAnchors.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--white)' : '';
+    });
+  }
+  window.addEventListener('scroll', setActiveNav);
+
+  /* ── COUNTER ANIMATION ── */
+  function animateCounter(el, target, suffix) {
+    let start = 0;
+    const duration = 1800;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start = Math.min(start + step, target);
+      el.textContent = Math.floor(start) + suffix;
+      if (start >= target) clearInterval(timer);
+    }, 16);
+  }
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const nums = entry.target.querySelectorAll('.stat-num');
+        nums.forEach(n => {
+          const text = n.textContent;
+          const num = parseInt(text);
+          const suffix = text.includes('+') ? '+' : '';
+          animateCounter(n, num, `<span>${suffix}</span>`);
+        });
+        statsObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  const statsSection = document.querySelector('.hero-stats');
+  if (statsSection) statsObserver.observe(statsSection);
+</script>
+</body>
+</html>
